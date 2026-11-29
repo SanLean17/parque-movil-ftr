@@ -29,9 +29,13 @@
     "error": null
   },
   "publication": {
-    "status": "pending",
+    "status": "success",
     "version": "2026-11-29T20:01:23.905126+00:00",
     "run_id": "46304065188",
-    "attempts": 0
+    "attempts": 1,
+    "revision": "d67e17353647c408e4d07241885b1fe83a66a06f",
+    "attempt_utc": "2026-11-29T20:01:25.255316+00:00",
+    "verified_utc": "2026-11-29T20:02:25.221419+00:00",
+    "error": null
   }
 }

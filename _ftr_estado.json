@@ -1,22 +1,22 @@
 {
   "drive": {
-    "attempt_utc": "2026-11-28T20:01:22.089564+00:00",
-    "read_utc": "2026-11-28T20:01:22.127657+00:00",
-    "completed_utc": "2026-11-28T20:01:28.308869+00:00",
+    "attempt_utc": "2026-11-29T08:16:02.410554+00:00",
+    "read_utc": "2026-11-29T08:16:02.486902+00:00",
+    "completed_utc": "2026-11-29T08:16:09.948005+00:00",
     "period": 2026,
     "source_id": "1rxhnmA9-fekE8QHPddoalPRK66sHxdKu9jk1R4-lAJk",
     "records": 2131,
     "unique": 2050,
     "status": "success",
-    "run_id": "46184133760",
+    "run_id": "46241746412",
     "served_slot": "a826b7f608ea:2026-11-28T17:00:00-03:00",
     "error": null,
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-11-29T01:08:23.036253+00:00",
-  "run_id": "46209143134",
+  "updated_utc": "2026-11-29T08:16:09.976358+00:00",
+  "run_id": "46241746412",
   "cnrt": {
     "attempt_utc": "2026-11-29T01:01:32.590529+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": null
   },
   "publication": {
-    "status": "success",
-    "version": "2026-11-29T01:08:23.036253+00:00",
-    "run_id": "46209143134",
-    "attempts": 1,
-    "revision": "4b26c5c05e2d5c6bb173ee9eee5393cc5f86636b",
-    "attempt_utc": "2026-11-29T01:08:24.434517+00:00",
-    "verified_utc": "2026-11-29T01:09:12.577071+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-11-29T08:16:09.976358+00:00",
+    "run_id": "46241746412",
+    "attempts": 0
   }
 }

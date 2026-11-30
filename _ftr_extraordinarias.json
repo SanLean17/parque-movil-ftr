@@ -63,9 +63,9 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-11-30T09:23:50.352658+00:00",
-      "status": "success",
-      "run_id": "46390068788",
+      "started_utc": "2026-11-30T13:00:12.433968+00:00",
+      "status": "running",
+      "run_id": "46423961705",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
@@ -73,11 +73,8 @@
       "delay_seconds": null,
       "kind": "additional",
       "action": "scheduled",
-      "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-11-30T09:23:34Z",
-      "finished_utc": "2026-11-30T09:23:56.270519+00:00",
-      "error": null,
-      "read_utc": "2026-11-30T09:23:51.942549+00:00"
+      "cron_utc": "0 3 * * *",
+      "event_created_utc": "2026-11-30T12:59:55Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -1633,23 +1630,6 @@
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-11-14T12:54:07.111487+00:00",
-      "status": "error",
-      "run_id": "43597033436",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-11-13T20:00:00+00:00",
-      "delay_seconds": 60847,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-11-14T12:53:44Z",
-      "finished_utc": "2026-11-14T12:54:14.694610+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "drive",
       "started_utc": "2026-11-14T13:55:31.977666+00:00",
@@ -5061,6 +5041,21 @@
       "finished_utc": "2026-11-30T09:23:56.270519+00:00",
       "error": null,
       "read_utc": "2026-11-30T09:23:51.942549+00:00"
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-11-30T13:00:12.433968+00:00",
+      "status": "running",
+      "run_id": "46423961705",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 3 * * *",
+      "event_created_utc": "2026-11-30T12:59:55Z"
     }
   ]
 }

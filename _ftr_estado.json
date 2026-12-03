@@ -29,9 +29,12 @@
     "error": null
   },
   "publication": {
-    "status": "pending",
+    "status": "error",
     "version": "2026-12-03T01:05:42.311700+00:00",
     "run_id": "47008570771",
-    "attempts": 0
+    "attempts": 1,
+    "revision": "dc9343100ad4b877199810a22d66ad3ac79aefa7",
+    "attempt_utc": "2026-12-03T01:05:43.727116+00:00",
+    "error": "La publicación no quedó verificada. Se reintentará publicar los datos guardados sin volver a leer las fuentes."
   }
 }

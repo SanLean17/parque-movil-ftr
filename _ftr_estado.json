@@ -1,6 +1,6 @@
 {
   "drive": {
-    "attempt_utc": "2026-12-03T15:17:56.302157+00:00",
+    "attempt_utc": "2026-12-03T16:19:51.793413+00:00",
     "read_utc": "2026-12-01T20:32:09.747413+00:00",
     "completed_utc": "2026-12-01T20:32:14.509311+00:00",
     "period": 2026,
@@ -10,13 +10,13 @@
     "status": "error",
     "run_id": "46738726216",
     "served_slot": "a826b7f608ea:2026-12-01T17:00:00-03:00",
-    "error": "La planilla cambió durante la lectura. Reintentá cuando no se esté editando.",
+    "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados.",
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-03T15:17:59.605246+00:00",
-  "run_id": "47136728597",
+  "updated_utc": "2026-12-03T16:19:56.819625+00:00",
+  "run_id": "47149191044",
   "cnrt": {
     "attempt_utc": "2026-11-29T01:01:32.590529+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": null
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-03T15:17:59.605246+00:00",
-    "run_id": "47136728597",
-    "attempts": 1,
-    "revision": "7026f5d7820cd4e2f70ff2de99cfc95ea24289a0",
-    "attempt_utc": "2026-12-03T15:18:01.300863+00:00",
-    "verified_utc": "2026-12-03T15:18:58.767934+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-03T16:19:56.819625+00:00",
+    "run_id": "47149191044",
+    "attempts": 0
   }
 }

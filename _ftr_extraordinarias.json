@@ -63,20 +63,18 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-03T15:17:54.642873+00:00",
-      "status": "error",
-      "run_id": "47136728597",
+      "started_utc": "2026-12-03T16:19:50.141578+00:00",
+      "status": "running",
+      "run_id": "47149191044",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-02T20:00:00+00:00",
-      "delay_seconds": 69474,
+      "delay_seconds": 73190,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-03T15:17:20Z",
-      "finished_utc": "2026-12-03T15:17:59.603517+00:00",
-      "error": "La planilla cambió durante la lectura. Reintentá cuando no se esté editando."
+      "event_created_utc": "2026-12-03T16:19:24Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -1761,26 +1759,14 @@
       "started_utc": "2026-12-03T15:17:54.642873+00:00",
       "run_id": "47136728597",
       "finished_utc": "2026-12-03T15:17:59.603517+00:00"
+    },
+    "reloj-47148926099": {
+      "status": "running",
+      "started_utc": "2026-12-03T16:19:50.141578+00:00",
+      "run_id": "47149191044"
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-11-15T14:31:10.143216+00:00",
-      "status": "error",
-      "run_id": "43724756284",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-11-14T20:00:00+00:00",
-      "delay_seconds": 66670,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-11-15T14:30:50Z",
-      "finished_utc": "2026-11-15T14:31:16.885228+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "drive",
       "started_utc": "2026-11-15T15:32:39.810448+00:00",
@@ -5197,6 +5183,21 @@
       "event_created_utc": "2026-12-03T15:17:20Z",
       "finished_utc": "2026-12-03T15:17:59.603517+00:00",
       "error": "La planilla cambió durante la lectura. Reintentá cuando no se esté editando."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-03T16:19:50.141578+00:00",
+      "status": "running",
+      "run_id": "47149191044",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-02T20:00:00+00:00",
+      "delay_seconds": 73190,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-03T16:19:24Z"
     }
   ]
 }

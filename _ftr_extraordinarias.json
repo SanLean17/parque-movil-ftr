@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-03T15:17:54.642873+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47136728597",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,7 +74,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-03T15:17:20Z"
+      "event_created_utc": "2026-12-03T15:17:20Z",
+      "finished_utc": "2026-12-03T15:17:59.603517+00:00",
+      "error": "La planilla cambió durante la lectura. Reintentá cuando no se esté editando."
     },
     "cnrt": {
       "source": "cnrt",
@@ -1755,9 +1757,10 @@
       "finished_utc": "2026-12-03T14:17:08.832094+00:00"
     },
     "reloj-47136444284": {
-      "status": "running",
+      "status": "error",
       "started_utc": "2026-12-03T15:17:54.642873+00:00",
-      "run_id": "47136728597"
+      "run_id": "47136728597",
+      "finished_utc": "2026-12-03T15:17:59.603517+00:00"
     }
   },
   "execution_history": [
@@ -5181,7 +5184,7 @@
     {
       "source": "drive",
       "started_utc": "2026-12-03T15:17:54.642873+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47136728597",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -5191,7 +5194,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-03T15:17:20Z"
+      "event_created_utc": "2026-12-03T15:17:20Z",
+      "finished_utc": "2026-12-03T15:17:59.603517+00:00",
+      "error": "La planilla cambió durante la lectura. Reintentá cuando no se esté editando."
     }
   ]
 }

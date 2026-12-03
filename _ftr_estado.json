@@ -29,12 +29,13 @@
     "error": null
   },
   "publication": {
-    "status": "error",
+    "status": "success",
     "version": "2026-12-03T01:05:42.311700+00:00",
     "run_id": "47008570771",
-    "attempts": 1,
-    "revision": "dc9343100ad4b877199810a22d66ad3ac79aefa7",
-    "attempt_utc": "2026-12-03T01:05:43.727116+00:00",
-    "error": "La publicación no quedó verificada. Se reintentará publicar los datos guardados sin volver a leer las fuentes."
+    "attempts": 2,
+    "revision": "2609d689d193ba338a089c11daeb3e46a033a0ae",
+    "attempt_utc": "2026-12-03T01:21:17.000212+00:00",
+    "error": null,
+    "verified_utc": "2026-12-03T01:22:06.462182+00:00"
   }
 }

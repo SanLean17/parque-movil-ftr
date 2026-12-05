@@ -1,6 +1,6 @@
 {
   "drive": {
-    "attempt_utc": "2026-12-05T17:57:25.990029+00:00",
+    "attempt_utc": "2026-12-05T18:58:51.769424+00:00",
     "read_utc": "2026-12-01T20:32:09.747413+00:00",
     "completed_utc": "2026-12-01T20:32:14.509311+00:00",
     "period": 2026,
@@ -15,10 +15,10 @@
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-05T17:57:31.503515+00:00",
-  "run_id": "47550746347",
+  "updated_utc": "2026-12-05T18:58:58.155747+00:00",
+  "run_id": "47556788626",
   "cnrt": {
-    "attempt_utc": "2026-12-05T17:57:20.651193+00:00",
+    "attempt_utc": "2026-12-05T18:58:46.260518+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
     "completed_utc": "2026-11-29T01:08:23.022498+00:00",
     "companies": 34,
@@ -29,13 +29,9 @@
     "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-05T17:57:31.503515+00:00",
-    "run_id": "47550746347",
-    "attempts": 1,
-    "revision": "732b02946ef9b11f9593fa0ac8cfb18fe548e538",
-    "attempt_utc": "2026-12-05T17:57:33.036909+00:00",
-    "verified_utc": "2026-12-05T17:58:19.221417+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-05T18:58:58.155747+00:00",
+    "run_id": "47556788626",
+    "attempts": 0
   }
 }

@@ -63,37 +63,33 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-06T19:39:34.420938+00:00",
-      "status": "error",
-      "run_id": "47692709042",
+      "started_utc": "2026-12-06T20:41:16.011194+00:00",
+      "status": "running",
+      "run_id": "47699096008",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
-      "expected_utc": "2026-12-05T20:00:00+00:00",
-      "delay_seconds": 85174,
+      "expected_utc": "2026-12-06T20:00:00+00:00",
+      "delay_seconds": 2476,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-06T19:38:43Z",
-      "finished_utc": "2026-12-06T19:39:48.898662+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
+      "event_created_utc": "2026-12-06T20:40:30Z"
     },
     "cnrt": {
       "source": "cnrt",
-      "started_utc": "2026-12-06T19:39:34.420938+00:00",
-      "status": "error",
-      "run_id": "47692709042",
+      "started_utc": "2026-12-06T20:41:16.011194+00:00",
+      "status": "running",
+      "run_id": "47699096008",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-04T01:00:00+00:00",
-      "delay_seconds": 239974,
+      "delay_seconds": 243676,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-06T19:38:43Z",
-      "finished_utc": "2026-12-06T19:39:43.913765+00:00",
-      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
+      "event_created_utc": "2026-12-06T20:40:30Z"
     }
   },
   "receipts": {
@@ -2198,43 +2194,14 @@
       "started_utc": "2026-12-06T19:39:34.420938+00:00",
       "run_id": "47692709042",
       "finished_utc": "2026-12-06T19:39:48.898662+00:00"
+    },
+    "reloj-47698958211": {
+      "status": "running",
+      "started_utc": "2026-12-06T20:41:16.011194+00:00",
+      "run_id": "47699096008"
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-11-22T18:41:50.674656+00:00",
-      "status": "error",
-      "run_id": "45056508748",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-11-21T20:00:00+00:00",
-      "delay_seconds": 81710,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-11-22T18:41:29Z",
-      "finished_utc": "2026-11-22T18:41:57.112497+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
-    {
-      "source": "drive",
-      "started_utc": "2026-11-22T19:43:29.095650+00:00",
-      "status": "error",
-      "run_id": "45062332254",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-11-21T20:00:00+00:00",
-      "delay_seconds": 85409,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-11-22T19:43:07Z",
-      "finished_utc": "2026-11-22T19:43:36.180221+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "drive",
       "started_utc": "2026-11-22T20:45:05.275028+00:00",
@@ -5629,6 +5596,36 @@
       "event_created_utc": "2026-12-06T19:38:43Z",
       "finished_utc": "2026-12-06T19:39:48.898662+00:00",
       "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
+    },
+    {
+      "source": "cnrt",
+      "started_utc": "2026-12-06T20:41:16.011194+00:00",
+      "status": "running",
+      "run_id": "47699096008",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-04T01:00:00+00:00",
+      "delay_seconds": 243676,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-06T20:40:30Z"
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-06T20:41:16.011194+00:00",
+      "status": "running",
+      "run_id": "47699096008",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-06T20:00:00+00:00",
+      "delay_seconds": 2476,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-06T20:40:30Z"
     }
   ]
 }

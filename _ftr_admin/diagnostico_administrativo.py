@@ -167,6 +167,7 @@ def extend_report(report, sheets, root, configured, identifier, detected_at, tod
         entry.update({'codigo': code, 'categoria': category, 'mensaje': message,
             'fecha_control': event['fecha'].isoformat() if event['fecha'] else '',
             'fecha_ingresada': base.text(values.get('fecha')),
+            'linea_ingresada': base.text(values.get('linea')),
             'dominio_ingresado': base.text(values.get('dominio')),
             'interno': event['interno'], 'campo': field, 'celda': f'{colname(column)}{event["fila"]}' if column else None,
             'columna': colname(column) if column else None, 'encabezado_fila': event.get('encabezado_fila'),
@@ -269,6 +270,7 @@ def extend_report(report, sheets, root, configured, identifier, detected_at, tod
     report['estadisticas'] = public_stats
     report['incidencias_resumen'] = {'por_categoria': dict(category_counts), 'por_tipo': dict(code_counts),
         'lineas_con_errores': len({x['linea'] for x in issues if x['categoria'] == 'error' and x['linea'] is not None}),
+        'errores_sin_linea': sum(x['categoria'] == 'error' and x['linea'] is None for x in issues),
         'ubicaciones': [{k: x[k] for k in ('codigo', 'categoria', 'pestana_posicion', 'fila', 'linea', 'campo', 'celda')} for x in issues]}
     report['totales_estadisticas'] = {
         'registros_validos': len(events), 'unidades_unicas_por_linea': len(grouped),

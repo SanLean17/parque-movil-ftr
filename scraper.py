@@ -502,11 +502,17 @@ def descargar_empresa(
     # ABRIR CNRT
     # --------------------------------------------------------
 
-    page.goto(
+    response = page.goto(
         URL_CNRT,
         wait_until="domcontentloaded",
         timeout=120000
     )
+    # Detenerse antes de buscar controles en una página de error/proxy.
+    # El coordinador reconoce únicamente este marcador, nunca publica el HTML.
+    if response is None:
+        raise RuntimeError('FTR_CNRT_NO_RESPONSE')
+    if response.status >= 400:
+        raise RuntimeError(f'FTR_CNRT_HTTP_{response.status}')
 
     try:
 

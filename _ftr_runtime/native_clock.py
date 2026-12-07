@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from . import agenda, oneoff, publication_retry
-from .config import load as load_config, digest
+from .config import load as load_config, digest, retry_delay
 
 REPO = 'SanLean17/parque-movil-ftr'
 CLOCK = 'ftr_reloj_nativo.yml'
@@ -62,7 +62,7 @@ def next_work(config, state, extra, moment):
         row = state.get(key, {})
         row = row.get('recurrence', row)
         if pending and row.get('status') != 'success' and row.get('attempt_utc'):
-            at = max(at, instant(row['attempt_utc']) + timedelta(hours=1))
+            at = max(at, instant(row['attempt_utc']) + retry_delay(row))
         add(at, 'recurrent', key)
     for key, row in extra.get('pending', {}).items():
         add(instant(row['at']), 'oneoff', key)

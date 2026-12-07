@@ -104,7 +104,7 @@ def google_snapshot(root, config):
     encrypted = admin.seal(detail, (ROOT/'_ftr_admin/diagnostico_publica.pem').read_bytes())
     (REPORT_DIR/'detalle_admin.enc.json').write_text(json.dumps(encrypted), encoding='utf-8')
     if not report['listo_para_revision_de_integracion']:
-        raise ValueError('La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados.')
+        raise ValueError(drive_failure(report))
     for number in enabled(config):
         buf = io.StringIO(newline='')
         writer = csv.writer(buf, lineterminator='\n')
@@ -121,6 +121,44 @@ def google_snapshot(root, config):
                 records=report['totales_estadisticas']['registros_validos'], unique=report['totales_estadisticas']['unidades_unicas_por_linea'])
 
 
+def cnrt_failure(script, result):
+    """Traducir salida privada a mensajes controlados; nunca copiar stderr/HTML."""
+    raw = result.stderr or b''
+    raw = raw.decode('utf-8', errors='replace') if isinstance(raw, bytes) else raw
+    match = re.search(r'^RuntimeError: FTR_CNRT_HTTP_([45][0-9]{2})\r?$', raw, re.M)
+    suffix = ' Se conserva el parque anterior; no se publican descargas parciales.'
+    if match:
+        status = match[1]
+        reason = ('acceso denegado por el servicio o su intermediario' if status in ('401', '403')
+                  else 'límite de solicitudes del servicio' if status == '429'
+                  else 'respuesta de error del servicio')
+        return f'CNRT_HTTP_{status}: {reason} (HTTP {status}).' + suffix
+    stage = 'descarga' if script == 'scraper.py' else 'conversión de archivos'
+    if 'TimeoutError:' in raw:
+        reason = 'tiempo de espera agotado'
+    elif 'net::ERR_' in raw:
+        reason = 'falló la conexión del navegador'
+    elif 'No se pudo seleccionar Tipo Transporte = Pasajeros.' in raw:
+        reason = 'no se encontró el formulario de transporte esperado'
+    else:
+        reason = 'el proceso terminó con código ' + str(result.returncode)
+    return f'CNRT: falló la {stage}: {reason}.' + suffix
+
+
+def drive_failure(report):
+    """Ubicación y código de errores sin copiar valores de celdas privadas."""
+    summary = report.get('incidencias_resumen', {})
+    errors = [x for x in summary.get('ubicaciones', []) if x.get('categoria') == 'error']
+    locations = '; '.join(f"{x['codigo']}: pestaña {x['pestana_posicion']}, celda {x['celda']}"
+                          for x in errors[:5])
+    if len(errors) > 5:
+        locations += f'; y {len(errors) - 5} errores más'
+    message = 'La lectura tiene errores de carga o tablas sin identificar.'
+    if locations:
+        message += ' ' + locations + '.'
+    return message + ' Revisá Incidencias; se conservaron los controles publicados.'
+
+
 def cnrt_snapshot(root, config):
     """No reutiliza descargas antiguas si una consulta falla o devuelve vacío."""
     start = utc()
@@ -132,9 +170,13 @@ def cnrt_snapshot(root, config):
         (work/'configuracion_lineas.py').write_text('LINEAS_EMPRESAS = '+repr(mapping)+'\nEMPRESAS_CNRT = sorted(set(LINEAS_EMPRESAS.values()))\n', encoding='utf-8')
         (work/'parques').mkdir()
         for script in ('scraper.py','actualizar_parques.py'):
-            result = subprocess.run([sys.executable, str(work/script)], cwd=work, capture_output=True, timeout=2700)
+            try:
+                result = subprocess.run([sys.executable, str(work/script)], cwd=work, capture_output=True, timeout=2700)
+            except subprocess.TimeoutExpired:
+                raise ValueError('CNRT: se agotó el plazo de ' + ('descarga' if script == 'scraper.py' else 'conversión')
+                                 + '. Se conserva el parque anterior; no se publican descargas parciales.') from None
             if result.returncode:
-                raise ValueError('La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales.')
+                raise ValueError(cnrt_failure(script, result))
         sys.path.insert(0, str(ROOT/'_ftr_admin'))
         import diagnostico_administrativo as admin
         from _ftr_pruebas.planilla_anual import norm, line_number

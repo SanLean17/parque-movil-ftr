@@ -97,6 +97,14 @@ def current_slot(config, key, now):
     return fingerprint+':'+slot.isoformat()
 
 
+def retry_delay(row):
+    # Un rechazo explícito de acceso o límite no se resuelve insistiendo cada hora.
+    # Solo afecta la recuperación automática; una solicitud manual sigue permitida.
+    error = row.get('error') or ''
+    blocked = error.startswith(('CNRT_HTTP_401:', 'CNRT_HTTP_403:', 'CNRT_HTTP_429:'))
+    return timedelta(hours=6 if blocked else 1)
+
+
 def due(config, state, key, now):
     if not config[key]['enabled']:
         return False
@@ -110,7 +118,7 @@ def due(config, state, key, now):
     # Una lectura manual anterior al turno no debe retrasar ese turno.
     if last and row.get('status') != 'success':
         try:
-            if now - datetime.fromisoformat(last) < timedelta(hours=1):
+            if now - datetime.fromisoformat(last) < retry_delay(row):
                 return False
         except ValueError:
             pass

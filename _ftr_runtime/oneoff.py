@@ -237,4 +237,4 @@ def stage_finish(root,plan,paths):
 def preserve_calendar(state,key):
     row=state.setdefault(key,{})
     if 'recurrence' not in row:
-        row['recurrence']={k:copy.deepcopy(row[k]) for k in ('status','read_utc','attempt_utc','served_slot') if k in row}
+        row['recurrence']={k:copy.deepcopy(row[k]) for k in ('status','error','read_utc','attempt_utc','served_slot') if k in row}

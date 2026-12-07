@@ -64,22 +64,25 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-07T23:22:05.159624+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "47943534874",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-07T20:00:00+00:00",
-      "delay_seconds": 12125,
+      "delay_seconds": 12131,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "7,22,37,52 * * * *",
-      "event_created_utc": "2026-12-07T23:21:21Z"
+      "event_created_utc": "2026-12-07T23:21:21Z",
+      "finished_utc": "2026-12-07T23:22:16.581846+00:00",
+      "error": null,
+      "read_utc": "2026-12-07T23:22:11.895174+00:00"
     },
     "cnrt": {
       "source": "cnrt",
       "started_utc": "2026-12-07T23:22:05.159624+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47943534874",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -89,7 +92,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "7,22,37,52 * * * *",
-      "event_created_utc": "2026-12-07T23:21:21Z"
+      "event_created_utc": "2026-12-07T23:21:21Z",
+      "finished_utc": "2026-12-07T23:22:11.858092+00:00",
+      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
     }
   },
   "receipts": {
@@ -5698,7 +5703,7 @@
     {
       "source": "cnrt",
       "started_utc": "2026-12-07T23:22:05.159624+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47943534874",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -5708,22 +5713,27 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "7,22,37,52 * * * *",
-      "event_created_utc": "2026-12-07T23:21:21Z"
+      "event_created_utc": "2026-12-07T23:21:21Z",
+      "finished_utc": "2026-12-07T23:22:11.858092+00:00",
+      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
     },
     {
       "source": "drive",
       "started_utc": "2026-12-07T23:22:05.159624+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "47943534874",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-07T20:00:00+00:00",
-      "delay_seconds": 12125,
+      "delay_seconds": 12131,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "7,22,37,52 * * * *",
-      "event_created_utc": "2026-12-07T23:21:21Z"
+      "event_created_utc": "2026-12-07T23:21:21Z",
+      "finished_utc": "2026-12-07T23:22:16.581846+00:00",
+      "error": null,
+      "read_utc": "2026-12-07T23:22:11.895174+00:00"
     }
   ]
 }

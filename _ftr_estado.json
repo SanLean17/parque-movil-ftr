@@ -29,9 +29,13 @@
     "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "pending",
+    "status": "success",
     "version": "2026-12-07T16:14:12.854296+00:00",
     "run_id": "47863658814",
-    "attempts": 0
+    "attempts": 1,
+    "revision": "bf7df92b73a20a2b2fdbc45c40969bea7f75e7b1",
+    "attempt_utc": "2026-12-07T16:14:14.271112+00:00",
+    "verified_utc": "2026-12-07T16:15:12.732972+00:00",
+    "error": null
   }
 }

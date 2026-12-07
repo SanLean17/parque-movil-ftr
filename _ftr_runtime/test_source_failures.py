@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock, patch
 
 import pytest
-from _ftr_runtime import config, native_clock, worker
+from _ftr_runtime import config, native_clock, oneoff, worker
 from _ftr_runtime import test_source_pipeline as pipeline
 
 
@@ -68,6 +68,10 @@ def test_clock_and_scheduler_share_cooldown_without_blocking_drive(code, hours):
     cnrt = next(x for x in plan['candidates'] if x['source'] == 'cnrt')
     assert datetime.fromisoformat(cnrt['at_utc']) == start + timedelta(hours=hours)
     assert config.due(settings, state, 'cnrt', start + timedelta(hours=hours))
+    oneoff.preserve_calendar(state, 'cnrt')
+    assert not config.due(settings, state, 'cnrt', before)
+    assert config.retry_delay(state['cnrt']['recurrence']) == timedelta(hours=hours)
+    state['cnrt'].pop('recurrence')
     # Un éxito termina el período de recuperación.
     state['cnrt'].update(status='success', served_slot=config.current_slot(settings, 'cnrt', start))
     assert not config.due(settings, state, 'cnrt', start + timedelta(hours=hours))

@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-07T01:49:21.697868+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47731417789",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,12 +74,14 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-07T01:48:39Z"
+      "event_created_utc": "2026-12-07T01:48:39Z",
+      "finished_utc": "2026-12-07T01:49:34.291972+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
     },
     "cnrt": {
       "source": "cnrt",
       "started_utc": "2026-12-07T01:49:21.697868+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47731417789",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -89,7 +91,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-07T01:48:39Z"
+      "event_created_utc": "2026-12-07T01:48:39Z",
+      "finished_utc": "2026-12-07T01:49:28.579234+00:00",
+      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
     }
   },
   "receipts": {
@@ -2226,9 +2230,10 @@
       "finished_utc": "2026-12-07T00:48:05.219762+00:00"
     },
     "reloj-47731277082": {
-      "status": "running",
+      "status": "error",
       "started_utc": "2026-12-07T01:49:21.697868+00:00",
-      "run_id": "47731417789"
+      "run_id": "47731417789",
+      "finished_utc": "2026-12-07T01:49:34.291972+00:00"
     }
   },
   "execution_history": [
@@ -5629,7 +5634,7 @@
     {
       "source": "cnrt",
       "started_utc": "2026-12-07T01:49:21.697868+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47731417789",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -5639,12 +5644,14 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-07T01:48:39Z"
+      "event_created_utc": "2026-12-07T01:48:39Z",
+      "finished_utc": "2026-12-07T01:49:28.579234+00:00",
+      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
     },
     {
       "source": "drive",
       "started_utc": "2026-12-07T01:49:21.697868+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "47731417789",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -5654,7 +5661,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-07T01:48:39Z"
+      "event_created_utc": "2026-12-07T01:48:39Z",
+      "finished_utc": "2026-12-07T01:49:34.291972+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
     }
   ]
 }

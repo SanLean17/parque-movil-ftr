@@ -15,10 +15,10 @@
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-07T23:22:16.613108+00:00",
-  "run_id": "47943534874",
+  "updated_utc": "2026-12-08T00:24:10.790364+00:00",
+  "run_id": "47953270806",
   "cnrt": {
-    "attempt_utc": "2026-12-07T23:22:06.617445+00:00",
+    "attempt_utc": "2026-12-08T00:24:09.157907+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
     "completed_utc": "2026-11-29T01:08:23.022498+00:00",
     "companies": 34,
@@ -26,16 +26,12 @@
     "status": "error",
     "run_id": "46209143134",
     "served_slot": "ae0f1700591a:2026-11-28T22:00:00-03:00",
-    "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
+    "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-07T23:22:16.613108+00:00",
-    "run_id": "47943534874",
-    "attempts": 1,
-    "revision": "f36319ee8b9c4b80b8de5912b22f14f97a6c358d",
-    "attempt_utc": "2026-12-07T23:22:18.002107+00:00",
-    "verified_utc": "2026-12-07T23:23:04.771674+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-08T00:24:10.790364+00:00",
+    "run_id": "47953270806",
+    "attempts": 0
   }
 }

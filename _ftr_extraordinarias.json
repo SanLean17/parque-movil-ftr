@@ -63,21 +63,18 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-07T23:22:05.159624+00:00",
-      "status": "success",
-      "run_id": "47943534874",
+      "started_utc": "2026-12-08T11:35:42.413783+00:00",
+      "status": "running",
+      "run_id": "48051225153",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
-      "expected_utc": "2026-12-07T20:00:00+00:00",
-      "delay_seconds": 12131,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "7,22,37,52 * * * *",
-      "event_created_utc": "2026-12-07T23:21:21Z",
-      "finished_utc": "2026-12-07T23:22:16.581846+00:00",
-      "error": null,
-      "read_utc": "2026-12-07T23:22:11.895174+00:00"
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 1 * * *",
+      "event_created_utc": "2026-12-08T11:35:24Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -2346,23 +2343,6 @@
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-12-03T03:07:19.258943+00:00",
-      "status": "error",
-      "run_id": "47025122726",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-02T20:00:00+00:00",
-      "delay_seconds": 25639,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-03T03:06:59Z",
-      "finished_utc": "2026-12-03T03:07:25.721967+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "drive",
       "started_utc": "2026-12-03T04:09:16.555678+00:00",
@@ -5746,6 +5726,21 @@
       "event_created_utc": "2026-12-08T06:24:40Z",
       "finished_utc": "2026-12-08T06:25:35.969134+00:00",
       "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-08T11:35:42.413783+00:00",
+      "status": "running",
+      "run_id": "48051225153",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 1 * * *",
+      "event_created_utc": "2026-12-08T11:35:24Z"
     }
   ]
 }

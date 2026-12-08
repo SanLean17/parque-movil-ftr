@@ -29,9 +29,13 @@
     "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "pending",
+    "status": "success",
     "version": "2026-12-08T00:24:10.790364+00:00",
     "run_id": "47953270806",
-    "attempts": 0
+    "attempts": 1,
+    "revision": "35f2e0d7a4f517dfc838bb1632979d1ca52bb018",
+    "attempt_utc": "2026-12-08T00:24:12.412485+00:00",
+    "verified_utc": "2026-12-08T00:25:02.518561+00:00",
+    "error": null
   }
 }

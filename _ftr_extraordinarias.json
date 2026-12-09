@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-09T15:59:56.359370+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "48343295489",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,7 +74,9 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-09T15:59:35Z"
+      "event_created_utc": "2026-12-09T15:59:35Z",
+      "finished_utc": "2026-12-09T16:00:04.161187+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. DOMINIO_INVALIDO: pestaña 26, celda C63; DOMINIO_INVALIDO: pestaña 26, celda C64. Revisá Incidencias; se conservaron los controles publicados."
     },
     "cnrt": {
       "source": "cnrt",
@@ -5770,7 +5772,7 @@
     {
       "source": "drive",
       "started_utc": "2026-12-09T15:59:56.359370+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "48343295489",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -5780,7 +5782,9 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-09T15:59:35Z"
+      "event_created_utc": "2026-12-09T15:59:35Z",
+      "finished_utc": "2026-12-09T16:00:04.161187+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. DOMINIO_INVALIDO: pestaña 26, celda C63; DOMINIO_INVALIDO: pestaña 26, celda C64. Revisá Incidencias; se conservaron los controles publicados."
     }
   ]
 }

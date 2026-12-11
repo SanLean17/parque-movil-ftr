@@ -15,10 +15,10 @@
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-11T06:48:34.869003+00:00",
-  "run_id": "48731115448",
+  "updated_utc": "2026-12-11T12:49:50.647332+00:00",
+  "run_id": "48785935399",
   "cnrt": {
-    "attempt_utc": "2026-12-11T06:48:33.403807+00:00",
+    "attempt_utc": "2026-12-11T12:49:49.255372+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
     "completed_utc": "2026-11-29T01:08:23.022498+00:00",
     "companies": 34,
@@ -29,13 +29,9 @@
     "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-11T06:48:34.869003+00:00",
-    "run_id": "48731115448",
-    "attempts": 1,
-    "revision": "813aff6f755b43c5884c14fae580e0828e83c20d",
-    "attempt_utc": "2026-12-11T06:48:36.212852+00:00",
-    "verified_utc": "2026-12-11T06:49:23.721012+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-11T12:49:50.647332+00:00",
+    "run_id": "48785935399",
+    "attempts": 0
   }
 }

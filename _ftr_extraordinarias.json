@@ -63,21 +63,18 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-10T20:01:43.484141+00:00",
-      "status": "success",
-      "run_id": "48634973075",
+      "started_utc": "2026-12-11T16:01:03.079561+00:00",
+      "status": "running",
+      "run_id": "48820056019",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
-      "expected_utc": "2026-12-10T20:00:00+00:00",
-      "delay_seconds": 105,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-10T20:01:12Z",
-      "finished_utc": "2026-12-10T20:01:50.455364+00:00",
-      "error": null,
-      "read_utc": "2026-12-10T20:01:45.184305+00:00"
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 1 * * *",
+      "event_created_utc": "2026-12-11T16:00:43Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -2442,23 +2439,6 @@
     }
   },
   "execution_history": [
-    {
-      "source": "cnrt",
-      "started_utc": "2026-12-04T01:41:57.264648+00:00",
-      "status": "error",
-      "run_id": "47245553208",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-04T01:00:00+00:00",
-      "delay_seconds": 2517,
-      "kind": "recovered",
-      "action": "scheduled",
-      "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-04T01:41:08Z",
-      "finished_utc": "2026-12-04T01:42:05.485263+00:00",
-      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
-    },
     {
       "source": "drive",
       "started_utc": "2026-12-04T01:41:57.264648+00:00",
@@ -5850,6 +5830,21 @@
       "event_created_utc": "2026-12-11T12:49:07Z",
       "finished_utc": "2026-12-11T12:49:50.644746+00:00",
       "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-11T16:01:03.079561+00:00",
+      "status": "running",
+      "run_id": "48820056019",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 1 * * *",
+      "event_created_utc": "2026-12-11T16:00:43Z"
     }
   ]
 }

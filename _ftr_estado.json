@@ -1,22 +1,22 @@
 {
   "drive": {
-    "attempt_utc": "2026-12-12T15:19:00.167374+00:00",
-    "read_utc": "2026-12-12T15:19:00.292709+00:00",
-    "completed_utc": "2026-12-12T15:19:04.696805+00:00",
+    "attempt_utc": "2026-12-12T17:47:25.135999+00:00",
+    "read_utc": "2026-12-12T17:47:25.162442+00:00",
+    "completed_utc": "2026-12-12T17:47:31.281276+00:00",
     "period": 2026,
     "source_id": "1rxhnmA9-fekE8QHPddoalPRK66sHxdKu9jk1R4-lAJk",
     "records": 2204,
     "unique": 2109,
     "status": "success",
-    "run_id": "48990608573",
+    "run_id": "49005883098",
     "served_slot": "a826b7f608ea:2026-12-11T17:00:00-03:00",
     "error": null,
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-12T15:19:04.710914+00:00",
-  "run_id": "48990608573",
+  "updated_utc": "2026-12-12T17:47:31.297714+00:00",
+  "run_id": "49005883098",
   "cnrt": {
     "attempt_utc": "2026-12-12T12:55:55.752321+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-12T15:19:04.710914+00:00",
-    "run_id": "48990608573",
-    "attempts": 1,
-    "revision": "bc2ec8d6a2781cb34bb3890710823897bd08cc98",
-    "attempt_utc": "2026-12-12T15:19:05.991651+00:00",
-    "verified_utc": "2026-12-12T15:19:49.212050+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-12T17:47:31.297714+00:00",
+    "run_id": "49005883098",
+    "attempts": 0
   }
 }

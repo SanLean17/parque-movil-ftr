@@ -82,7 +82,7 @@
     "cnrt": {
       "source": "cnrt",
       "started_utc": "2026-12-12T06:54:23.569715+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "48943998795",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -92,7 +92,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-12T06:53:41Z"
+      "event_created_utc": "2026-12-12T06:53:41Z",
+      "finished_utc": "2026-12-12T06:54:26.273630+00:00",
+      "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
     }
   },
   "receipts": {
@@ -2457,9 +2459,10 @@
       "finished_utc": "2026-12-12T00:53:22.938254+00:00"
     },
     "reloj-48943883650": {
-      "status": "running",
+      "status": "error",
       "started_utc": "2026-12-12T06:54:23.569715+00:00",
-      "run_id": "48943998795"
+      "run_id": "48943998795",
+      "finished_utc": "2026-12-12T06:54:26.273630+00:00"
     }
   },
   "execution_history": [
@@ -5861,7 +5864,7 @@
     {
       "source": "cnrt",
       "started_utc": "2026-12-12T06:54:23.569715+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "48943998795",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -5871,7 +5874,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-12T06:53:41Z"
+      "event_created_utc": "2026-12-12T06:53:41Z",
+      "finished_utc": "2026-12-12T06:54:26.273630+00:00",
+      "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
     }
   ]
 }

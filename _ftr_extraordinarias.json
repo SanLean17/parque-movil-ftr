@@ -63,21 +63,18 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-12T17:47:23.769517+00:00",
-      "status": "success",
-      "run_id": "49005883098",
+      "started_utc": "2026-12-12T20:00:38.134122+00:00",
+      "status": "running",
+      "run_id": "49019520950",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
-      "expected_utc": null,
-      "delay_seconds": null,
-      "kind": "additional",
-      "action": "scheduled",
-      "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-12T17:47:07Z",
-      "finished_utc": "2026-12-12T17:47:31.284484+00:00",
-      "error": null,
-      "read_utc": "2026-12-12T17:47:25.162442+00:00"
+      "expected_utc": "2026-12-12T20:00:00+00:00",
+      "delay_seconds": 38,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-12T20:00:08Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -2475,26 +2472,14 @@
       "started_utc": "2026-12-12T18:57:57.007617+00:00",
       "run_id": "49013104440",
       "finished_utc": "2026-12-12T18:57:59.725381+00:00"
+    },
+    "reloj-49018997776": {
+      "status": "running",
+      "started_utc": "2026-12-12T20:00:38.134122+00:00",
+      "run_id": "49019520950"
     }
   },
   "execution_history": [
-    {
-      "source": "cnrt",
-      "started_utc": "2026-12-04T06:56:09.861382+00:00",
-      "status": "error",
-      "run_id": "47285095246",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-04T01:00:00+00:00",
-      "delay_seconds": 21369,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-04T06:55:18Z",
-      "finished_utc": "2026-12-04T06:56:17.260920+00:00",
-      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
-    },
     {
       "source": "drive",
       "started_utc": "2026-12-04T06:56:09.861382+00:00",
@@ -5891,6 +5876,21 @@
       "event_created_utc": "2026-12-12T18:57:14Z",
       "finished_utc": "2026-12-12T18:57:59.725381+00:00",
       "error": "CNRT_HTTP_403: acceso denegado por el servicio o su intermediario (HTTP 403). Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-12T20:00:38.134122+00:00",
+      "status": "running",
+      "run_id": "49019520950",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-12T20:00:00+00:00",
+      "delay_seconds": 38,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-12T20:00:08Z"
     }
   ]
 }

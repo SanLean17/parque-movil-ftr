@@ -81,20 +81,18 @@
     },
     "cnrt": {
       "source": "cnrt",
-      "started_utc": "2026-12-14T19:54:27.273153+00:00",
-      "status": "error",
-      "run_id": "49378094253",
+      "started_utc": "2026-12-14T20:56:31.456443+00:00",
+      "status": "running",
+      "run_id": "49390664251",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-14T01:00:00+00:00",
-      "delay_seconds": 68067,
+      "delay_seconds": 71791,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-14T19:53:43Z",
-      "finished_utc": "2026-12-14T19:54:38.892273+00:00",
-      "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+      "event_created_utc": "2026-12-14T20:55:43Z"
     }
   },
   "receipts": {
@@ -2661,26 +2659,14 @@
       "started_utc": "2026-12-14T20:01:07.159483+00:00",
       "run_id": "49379508017",
       "finished_utc": "2026-12-14T20:01:13.944529+00:00"
+    },
+    "reloj-49390390547": {
+      "status": "running",
+      "started_utc": "2026-12-14T20:56:31.456443+00:00",
+      "run_id": "49390664251"
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-12-05T00:29:46.553659+00:00",
-      "status": "error",
-      "run_id": "47454680763",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-04T20:00:00+00:00",
-      "delay_seconds": 16186,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-05T00:29:02Z",
-      "finished_utc": "2026-12-05T00:29:58.944907+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "cnrt",
       "started_utc": "2026-12-05T01:31:32.433667+00:00",
@@ -6084,6 +6070,21 @@
       "finished_utc": "2026-12-14T20:01:13.944529+00:00",
       "error": null,
       "read_utc": "2026-12-14T20:01:08.522683+00:00"
+    },
+    {
+      "source": "cnrt",
+      "started_utc": "2026-12-14T20:56:31.456443+00:00",
+      "status": "running",
+      "run_id": "49390664251",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-14T01:00:00+00:00",
+      "delay_seconds": 71791,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-14T20:55:43Z"
     }
   ]
 }

@@ -39,12 +39,19 @@ def validar_exportacion(archivo, empresa, total):
 
 
 def descargar_empresa(page, codigo_empresa):
+    return _descargar_empresa(page, codigo_empresa, lambda estado: print(
+        f"FTR_CNRT_ETAPA {codigo_empresa} {estado}", flush=True))
+
+
+def _descargar_empresa(page, codigo_empresa, informar):
+    informar("navegacion")
     response = page.goto(URL_CNRT, wait_until="domcontentloaded", timeout=35_000)
     if response is None:
         raise RuntimeError("FTR_CNRT_NO_RESPONSE")
     if response.status >= 400:
         raise RuntimeError(f"FTR_CNRT_HTTP_{response.status}")
 
+    informar("formulario")
     tipo = page.get_by_role("combobox", name="Tipo de transporte", exact=True)
     tipo.wait_for(state="visible", timeout=TIMEOUT)
     if "Pasajeros nacionales" not in tipo.inner_text(timeout=TIMEOUT):
@@ -53,6 +60,7 @@ def descargar_empresa(page, codigo_empresa):
 
     page.get_by_role("textbox", name="N° de empresa", exact=True).fill(str(codigo_empresa), timeout=TIMEOUT)
     page.get_by_role("button", name="Consultar", exact=True).click(timeout=TIMEOUT)
+    informar("resultados")
     encabezado = page.get_by_role("heading", name=RESULTADOS)
     encabezado.wait_for(state="visible", timeout=TIMEOUT)
     escrito = encabezado.inner_text(timeout=TIMEOUT).strip()
@@ -60,11 +68,13 @@ def descargar_empresa(page, codigo_empresa):
 
     CARPETA_SALIDA.mkdir(parents=True, exist_ok=True)
     destino = CARPETA_SALIDA / f"empresa_{codigo_empresa}.csv"
+    informar("exportacion")
     incompleto = destino.with_suffix(".part")
     try:
         with page.expect_download(timeout=TIMEOUT) as evento:
             page.get_by_role("button", name="Exportar CSV", exact=True).click(timeout=TIMEOUT)
         evento.value.save_as(str(incompleto))
+        informar("validacion_csv")
         cantidad = validar_exportacion(incompleto, codigo_empresa, total)
         incompleto.replace(destino)
     finally:

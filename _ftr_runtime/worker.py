@@ -218,6 +218,11 @@ def cnrt_snapshot(root, config):
             except subprocess.TimeoutExpired:
                 raise ValueError('CNRT: se agotó el plazo de ' + ('descarga' if script == 'scraper.py' else 'conversión')
                                  + '. Se conserva el parque anterior; no se publican descargas parciales.') from None
+            if script == 'scraper.py' and os.environ.get('FTR_CNRT_VALIDATION_DIAGNOSTICS') == '1':
+                output = (result.stdout or b'').decode('utf-8', errors='replace')
+                for line in output.splitlines():
+                    if re.fullmatch(r'FTR_CNRT_ETAPA [0-9]+ (navegacion|formulario|resultados|exportacion|validacion_csv)', line):
+                        print(line, flush=True)
             if result.returncode:
                 raise ValueError(cnrt_failure(script, result))
         sys.path.insert(0, str(ROOT/'_ftr_admin'))

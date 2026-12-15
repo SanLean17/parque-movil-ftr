@@ -32,6 +32,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
+          import os
           import shutil
           import tempfile
           from _ftr_runtime.config import load
@@ -40,6 +41,7 @@ jobs:
           with tempfile.TemporaryDirectory() as tmp:
               stage = Path(tmp)
               shutil.copytree(ROOT / 'parques', stage / 'parques')
+              os.environ['FTR_CNRT_VALIDATION_DIAGNOSTICS'] = '1'
               result = cnrt_snapshot(stage, load(ROOT))
               print('CNRT validado sin publicar: ' + json.dumps(result))
           PY

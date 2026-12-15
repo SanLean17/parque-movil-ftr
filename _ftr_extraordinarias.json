@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-15T22:01:28.160117+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "49658194021",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,7 +74,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-15T22:01:02Z"
+      "event_created_utc": "2026-12-15T22:01:02Z",
+      "finished_utc": "2026-12-15T22:01:35.864628+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. FECHA_INVALIDA: pestaña 30, celda A66; FECHA_INVALIDA: pestaña 30, celda A67; FECHA_INVALIDA: pestaña 30, celda A68. Revisá Incidencias; se conservaron los controles publicados."
     },
     "cnrt": {
       "source": "cnrt",
@@ -2816,9 +2818,10 @@
       "finished_utc": "2026-12-15T21:41:14.035840+00:00"
     },
     "reloj-49657927248": {
-      "status": "running",
+      "status": "error",
       "started_utc": "2026-12-15T22:01:28.160117+00:00",
-      "run_id": "49658194021"
+      "run_id": "49658194021",
+      "finished_utc": "2026-12-15T22:01:35.864628+00:00"
     }
   },
   "execution_history": [
@@ -6229,7 +6232,7 @@
     {
       "source": "drive",
       "started_utc": "2026-12-15T22:01:28.160117+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "49658194021",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -6239,7 +6242,9 @@
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-15T22:01:02Z"
+      "event_created_utc": "2026-12-15T22:01:02Z",
+      "finished_utc": "2026-12-15T22:01:35.864628+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. FECHA_INVALIDA: pestaña 30, celda A66; FECHA_INVALIDA: pestaña 30, celda A67; FECHA_INVALIDA: pestaña 30, celda A68. Revisá Incidencias; se conservaron los controles publicados."
     }
   ]
 }

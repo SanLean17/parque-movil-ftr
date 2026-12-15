@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-15T19:59:02.160565+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "49633761922",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,7 +74,9 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-15T19:58:33Z"
+      "event_created_utc": "2026-12-15T19:58:33Z",
+      "finished_utc": "2026-12-15T19:59:08.837651+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. FECHA_INVALIDA: pestaña 30, celda A66; FECHA_INVALIDA: pestaña 30, celda A67; FECHA_INVALIDA: pestaña 30, celda A68. Revisá Incidencias; se conservaron los controles publicados."
     },
     "cnrt": {
       "source": "cnrt",
@@ -6206,7 +6208,7 @@
     {
       "source": "drive",
       "started_utc": "2026-12-15T19:59:02.160565+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "49633761922",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -6216,7 +6218,9 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-15T19:58:33Z"
+      "event_created_utc": "2026-12-15T19:58:33Z",
+      "finished_utc": "2026-12-15T19:59:08.837651+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. FECHA_INVALIDA: pestaña 30, celda A66; FECHA_INVALIDA: pestaña 30, celda A67; FECHA_INVALIDA: pestaña 30, celda A68. Revisá Incidencias; se conservaron los controles publicados."
     }
   ]
 }

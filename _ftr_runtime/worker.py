@@ -159,6 +159,49 @@ def drive_failure(report):
     return message + ' Revisá Incidencias; se conservaron los controles publicados.'
 
 
+def retain_chassis_metadata(previous, fresh):
+    """Keep already known chassis labels only for the same vehicle, company and model year."""
+    if not previous.is_file():
+        return
+    def key(row):
+        return tuple((row.get(field) or '').strip().upper()
+                     for field in ('dominio', 'empresaNro', 'anioModelo'))
+    fields = ('chasisMarca', 'chasisModelo')
+    aliases = {name: name.lower() for name in fields}
+    with previous.open(encoding='utf-8-sig', newline='') as handle:
+        known = {}
+        for old in csv.DictReader(handle):
+            identity = key(old)
+            if not all(identity):
+                continue
+            values = {f: old.get(f) or old.get(aliases[f]) or '' for f in fields}
+            if identity in known and known[identity] != values:
+                known[identity] = {}
+            else:
+                known.setdefault(identity, values)
+    if not any(any(values.values()) for values in known.values()):
+        return
+    with fresh.open(encoding='utf-8-sig', newline='') as handle:
+        reader = csv.DictReader(handle)
+        headers = list(reader.fieldnames or [])
+        rows = list(reader)
+    written = False
+    for row in rows:
+        old = known.get(key(row), {})
+        for field in fields:
+            target = aliases[field] if aliases[field] in headers else field
+            if not (row.get(field) or row.get(aliases[field]) or '').strip() and old.get(field, '').strip():
+                if target not in headers:
+                    headers.append(target)
+                row[target] = old[field]
+                written = True
+    if written:
+        with fresh.open('w', encoding='utf-8-sig', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=headers, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(rows)
+
+
 def cnrt_snapshot(root, config):
     """No reutiliza descargas antiguas si una consulta falla o devuelve vacío."""
     start = utc()
@@ -200,6 +243,9 @@ def cnrt_snapshot(root, config):
                     if not domain or domain in seen:
                         raise ValueError('El parque contiene dominios inválidos o duplicados; descarga retenida.')
                     seen.add(domain)
+        for number in mapping:
+            name = f'linea{number}.csv'
+            retain_chassis_metadata(root/'parques'/name, work/'parques'/name)
         for number in mapping:
             shutil.copy2(work/'parques'/f'linea{number}.csv', root/'parques'/f'linea{number}.csv')
     (root/'ultima_actualizacion_parque.txt').write_text(start+'\n', encoding='utf-8')

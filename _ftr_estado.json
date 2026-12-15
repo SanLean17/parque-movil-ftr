@@ -29,9 +29,13 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "pending",
+    "status": "success",
     "version": "2026-12-15T12:22:27.345884+00:00",
     "run_id": "49538758537",
-    "attempts": 0
+    "attempts": 1,
+    "revision": "0960dd8c9400234a1258526e5f31d86f22053860",
+    "attempt_utc": "2026-12-15T12:22:28.980630+00:00",
+    "verified_utc": "2026-12-15T12:23:17.231189+00:00",
+    "error": null
   }
 }

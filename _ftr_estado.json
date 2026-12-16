@@ -1,22 +1,22 @@
 {
   "drive": {
-    "attempt_utc": "2026-12-16T13:59:31.559548+00:00",
-    "read_utc": "2026-12-16T12:02:17.817778+00:00",
-    "completed_utc": "2026-12-16T12:02:24.954872+00:00",
+    "attempt_utc": "2026-12-16T20:00:46.112464+00:00",
+    "read_utc": "2026-12-16T20:00:46.172054+00:00",
+    "completed_utc": "2026-12-16T20:00:51.845621+00:00",
     "period": 2026,
     "source_id": "1rxhnmA9-fekE8QHPddoalPRK66sHxdKu9jk1R4-lAJk",
-    "records": 2227,
-    "unique": 2131,
-    "status": "error",
-    "run_id": "49791820457",
-    "served_slot": "a826b7f608ea:2026-12-15T17:00:00-03:00",
-    "error": "La lectura tiene errores de carga o tablas sin identificar. LINEA_AUSENTE: pestaña 12, celda C90; LINEA_AUSENTE: pestaña 12, celda C91; LINEA_AUSENTE: pestaña 12, celda C92; LINEA_AUSENTE: pestaña 12, celda C93; LINEA_AUSENTE: pestaña 12, celda C94; y 2 errores más. Revisá Incidencias; se conservaron los controles publicados.",
+    "records": 2239,
+    "unique": 2143,
+    "status": "success",
+    "run_id": "49891396875",
+    "served_slot": "a826b7f608ea:2026-12-16T17:00:00-03:00",
+    "error": null,
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-16T19:17:45.464354+00:00",
-  "run_id": "49882327710",
+  "updated_utc": "2026-12-16T20:00:51.860444+00:00",
+  "run_id": "49891396875",
   "cnrt": {
     "attempt_utc": "2026-12-16T19:17:29.468645+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-16T19:17:45.464354+00:00",
-    "run_id": "49882327710",
-    "attempts": 1,
-    "revision": "3b4a1286c4891f13c66eba548c62f37f8faa0349",
-    "attempt_utc": "2026-12-16T19:17:47.177375+00:00",
-    "verified_utc": "2026-12-16T19:18:35.744853+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-16T20:00:51.860444+00:00",
+    "run_id": "49891396875",
+    "attempts": 0
   }
 }

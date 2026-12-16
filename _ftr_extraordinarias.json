@@ -80,20 +80,18 @@
     },
     "cnrt": {
       "source": "cnrt",
-      "started_utc": "2026-12-16T13:07:59.285837+00:00",
-      "status": "error",
-      "run_id": "49803781966",
+      "started_utc": "2026-12-16T14:09:16.697771+00:00",
+      "status": "running",
+      "run_id": "49815734938",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-14T01:00:00+00:00",
-      "delay_seconds": 216479,
+      "delay_seconds": 220156,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-16T13:07:13Z",
-      "finished_utc": "2026-12-16T13:08:24.749358+00:00",
-      "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+      "event_created_utc": "2026-12-16T14:08:23Z"
     }
   },
   "receipts": {
@@ -2918,26 +2916,14 @@
       "started_utc": "2026-12-16T13:07:59.285837+00:00",
       "run_id": "49803781966",
       "finished_utc": "2026-12-16T13:08:24.749358+00:00"
+    },
+    "reloj-49815454241": {
+      "status": "running",
+      "started_utc": "2026-12-16T14:09:16.697771+00:00",
+      "run_id": "49815734938"
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-12-06T00:06:48.412067+00:00",
-      "status": "error",
-      "run_id": "47585921417",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-05T20:00:00+00:00",
-      "delay_seconds": 14808,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-06T00:05:57Z",
-      "finished_utc": "2026-12-06T00:07:03.900401+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "cnrt",
       "started_utc": "2026-12-06T01:08:25.589204+00:00",
@@ -6343,6 +6329,21 @@
       "event_created_utc": "2026-12-16T13:59:06Z",
       "finished_utc": "2026-12-16T13:59:36.347492+00:00",
       "error": "La lectura tiene errores de carga o tablas sin identificar. LINEA_AUSENTE: pestaña 12, celda C90; LINEA_AUSENTE: pestaña 12, celda C91; LINEA_AUSENTE: pestaña 12, celda C92; LINEA_AUSENTE: pestaña 12, celda C93; LINEA_AUSENTE: pestaña 12, celda C94; y 2 errores más. Revisá Incidencias; se conservaron los controles publicados."
+    },
+    {
+      "source": "cnrt",
+      "started_utc": "2026-12-16T14:09:16.697771+00:00",
+      "status": "running",
+      "run_id": "49815734938",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-14T01:00:00+00:00",
+      "delay_seconds": 220156,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-16T14:08:23Z"
     }
   ]
 }

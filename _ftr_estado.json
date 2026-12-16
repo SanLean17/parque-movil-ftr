@@ -1,22 +1,22 @@
 {
   "drive": {
-    "attempt_utc": "2026-12-16T12:02:17.735827+00:00",
+    "attempt_utc": "2026-12-16T13:59:31.559548+00:00",
     "read_utc": "2026-12-16T12:02:17.817778+00:00",
     "completed_utc": "2026-12-16T12:02:24.954872+00:00",
     "period": 2026,
     "source_id": "1rxhnmA9-fekE8QHPddoalPRK66sHxdKu9jk1R4-lAJk",
     "records": 2227,
     "unique": 2131,
-    "status": "success",
+    "status": "error",
     "run_id": "49791820457",
     "served_slot": "a826b7f608ea:2026-12-15T17:00:00-03:00",
-    "error": null,
+    "error": "La lectura tiene errores de carga o tablas sin identificar. LINEA_AUSENTE: pestaña 12, celda C90; LINEA_AUSENTE: pestaña 12, celda C91; LINEA_AUSENTE: pestaña 12, celda C92; LINEA_AUSENTE: pestaña 12, celda C93; LINEA_AUSENTE: pestaña 12, celda C94; y 2 errores más. Revisá Incidencias; se conservaron los controles publicados.",
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-16T13:08:24.751552+00:00",
-  "run_id": "49803781966",
+  "updated_utc": "2026-12-16T13:59:36.351810+00:00",
+  "run_id": "49813839380",
   "cnrt": {
     "attempt_utc": "2026-12-16T13:08:00.735369+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-16T13:08:24.751552+00:00",
-    "run_id": "49803781966",
-    "attempts": 2,
-    "revision": "614541eda9efc2bddb3d824c600c89700643ba93",
-    "attempt_utc": "2026-12-16T13:24:59.715797+00:00",
-    "error": null,
-    "verified_utc": "2026-12-16T13:25:56.239747+00:00"
+    "status": "pending",
+    "version": "2026-12-16T13:59:36.351810+00:00",
+    "run_id": "49813839380",
+    "attempts": 0
   }
 }

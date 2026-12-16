@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-16T13:59:29.828117+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "49813839380",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,7 +74,9 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-16T13:59:06Z"
+      "event_created_utc": "2026-12-16T13:59:06Z",
+      "finished_utc": "2026-12-16T13:59:36.347492+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. LINEA_AUSENTE: pestaña 12, celda C90; LINEA_AUSENTE: pestaña 12, celda C91; LINEA_AUSENTE: pestaña 12, celda C92; LINEA_AUSENTE: pestaña 12, celda C93; LINEA_AUSENTE: pestaña 12, celda C94; y 2 errores más. Revisá Incidencias; se conservaron los controles publicados."
     },
     "cnrt": {
       "source": "cnrt",
@@ -6328,7 +6330,7 @@
     {
       "source": "drive",
       "started_utc": "2026-12-16T13:59:29.828117+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "49813839380",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -6338,7 +6340,9 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-16T13:59:06Z"
+      "event_created_utc": "2026-12-16T13:59:06Z",
+      "finished_utc": "2026-12-16T13:59:36.347492+00:00",
+      "error": "La lectura tiene errores de carga o tablas sin identificar. LINEA_AUSENTE: pestaña 12, celda C90; LINEA_AUSENTE: pestaña 12, celda C91; LINEA_AUSENTE: pestaña 12, celda C92; LINEA_AUSENTE: pestaña 12, celda C93; LINEA_AUSENTE: pestaña 12, celda C94; y 2 errores más. Revisá Incidencias; se conservaron los controles publicados."
     }
   ]
 }

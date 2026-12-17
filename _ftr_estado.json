@@ -1,22 +1,22 @@
 {
   "drive": {
-    "attempt_utc": "2026-12-17T09:20:01.444856+00:00",
-    "read_utc": "2026-12-17T09:20:01.516788+00:00",
-    "completed_utc": "2026-12-17T09:20:06.348315+00:00",
+    "attempt_utc": "2026-12-17T20:01:21.529863+00:00",
+    "read_utc": "2026-12-17T20:01:21.605804+00:00",
+    "completed_utc": "2026-12-17T20:01:25.958818+00:00",
     "period": 2026,
     "source_id": "1rxhnmA9-fekE8QHPddoalPRK66sHxdKu9jk1R4-lAJk",
-    "records": 2239,
-    "unique": 2143,
+    "records": 2246,
+    "unique": 2150,
     "status": "success",
-    "run_id": "50019237652",
-    "served_slot": "a826b7f608ea:2026-12-16T17:00:00-03:00",
+    "run_id": "50144895098",
+    "served_slot": "a826b7f608ea:2026-12-17T17:00:00-03:00",
     "error": null,
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-17T19:01:32.943462+00:00",
-  "run_id": "50132686157",
+  "updated_utc": "2026-12-17T20:01:25.972991+00:00",
+  "run_id": "50144895098",
   "cnrt": {
     "attempt_utc": "2026-12-17T19:01:17.920075+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-17T19:01:32.943462+00:00",
-    "run_id": "50132686157",
-    "attempts": 1,
-    "revision": "58bac5e66c8a7150a601b112e0bfb8506a460dc4",
-    "attempt_utc": "2026-12-17T19:01:34.480276+00:00",
-    "verified_utc": "2026-12-17T19:02:30.979193+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-17T20:01:25.972991+00:00",
+    "run_id": "50144895098",
+    "attempts": 0
   }
 }

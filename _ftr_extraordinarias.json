@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-17T09:20:00.080158+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "50019237652",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,7 +74,10 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-17T09:19:40Z"
+      "event_created_utc": "2026-12-17T09:19:40Z",
+      "finished_utc": "2026-12-17T09:20:06.350588+00:00",
+      "error": null,
+      "read_utc": "2026-12-17T09:20:01.516788+00:00"
     },
     "cnrt": {
       "source": "cnrt",
@@ -6450,7 +6453,7 @@
     {
       "source": "drive",
       "started_utc": "2026-12-17T09:20:00.080158+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "50019237652",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -6460,7 +6463,10 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-17T09:19:40Z"
+      "event_created_utc": "2026-12-17T09:19:40Z",
+      "finished_utc": "2026-12-17T09:20:06.350588+00:00",
+      "error": null,
+      "read_utc": "2026-12-17T09:20:01.516788+00:00"
     }
   ]
 }

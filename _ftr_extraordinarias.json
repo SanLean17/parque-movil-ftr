@@ -63,9 +63,9 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-18T06:09:37.771324+00:00",
-      "status": "success",
-      "run_id": "50237684928",
+      "started_utc": "2026-12-18T09:13:16.539585+00:00",
+      "status": "running",
+      "run_id": "50263982617",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
@@ -73,11 +73,8 @@
       "delay_seconds": null,
       "kind": "additional",
       "action": "scheduled",
-      "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-18T06:09:20Z",
-      "finished_utc": "2026-12-18T06:09:45.374737+00:00",
-      "error": null,
-      "read_utc": "2026-12-18T06:09:39.239637+00:00"
+      "cron_utc": "0 3 * * *",
+      "event_created_utc": "2026-12-18T09:12:56Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -3186,23 +3183,6 @@
     }
   },
   "execution_history": [
-    {
-      "source": "cnrt",
-      "started_utc": "2026-12-07T00:47:51.791972+00:00",
-      "status": "error",
-      "run_id": "47724675245",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-04T01:00:00+00:00",
-      "delay_seconds": 258471,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-07T00:46:55Z",
-      "finished_utc": "2026-12-07T00:47:59.186268+00:00",
-      "error": "La consulta CNRT no terminó correctamente. Se conserva el parque anterior; no se publican descargas parciales."
-    },
     {
       "source": "drive",
       "started_utc": "2026-12-07T00:47:51.791972+00:00",
@@ -6613,6 +6593,21 @@
       "event_created_utc": "2026-12-18T08:23:41Z",
       "finished_utc": "2026-12-18T08:24:42.096223+00:00",
       "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-18T09:13:16.539585+00:00",
+      "status": "running",
+      "run_id": "50263982617",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 3 * * *",
+      "event_created_utc": "2026-12-18T09:12:56Z"
     }
   ]
 }

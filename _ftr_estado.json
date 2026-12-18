@@ -15,10 +15,10 @@
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2026-12-18T02:14:42.901026+00:00",
-  "run_id": "50207646233",
+  "updated_utc": "2026-12-18T03:16:45.535052+00:00",
+  "run_id": "50215795536",
   "cnrt": {
-    "attempt_utc": "2026-12-18T02:14:30.168502+00:00",
+    "attempt_utc": "2026-12-18T03:16:32.025689+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
     "completed_utc": "2026-11-29T01:08:23.022498+00:00",
     "companies": 34,
@@ -29,13 +29,9 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2026-12-18T02:14:42.901026+00:00",
-    "run_id": "50207646233",
-    "attempts": 1,
-    "revision": "146ebb1d9cb52e367a36556039ce7777272522c7",
-    "attempt_utc": "2026-12-18T02:14:44.191745+00:00",
-    "verified_utc": "2026-12-18T02:15:50.997226+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2026-12-18T03:16:45.535052+00:00",
+    "run_id": "50215795536",
+    "attempts": 0
   }
 }

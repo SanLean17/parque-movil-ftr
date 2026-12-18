@@ -1,0 +1,47 @@
+name: FTR - Validar descarga CNRT sin publicar
+on:
+  push:
+    branches: [ftr/cnrt-portal-20261215]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ftr-validar-cnrt
+  cancel-in-progress: false
+jobs:
+  validar:
+    if: github.repository == 'SanLean17/parque-movil-ftr'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Preparar dependencias
+        run: |
+          python -m pip install pandas requests playwright -r _ftr_tools/requirements-security.txt -r _ftr_pruebas/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Validar todas las empresas y líneas, sin publicar
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import os
+          import shutil
+          import tempfile
+          from _ftr_runtime.config import load
+          from _ftr_runtime.worker import ROOT, cnrt_snapshot
+
+          with tempfile.TemporaryDirectory() as tmp:
+              stage = Path(tmp)
+              shutil.copytree(ROOT / 'parques', stage / 'parques')
+              os.environ['FTR_CNRT_VALIDATION_DIAGNOSTICS'] = '1'
+              result = cnrt_snapshot(stage, load(ROOT))
+              print('CNRT validado sin publicar: ' + json.dumps(result))
+          PY

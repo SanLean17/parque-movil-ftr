@@ -64,17 +64,20 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-19T20:01:53.449214+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "50533165151",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-19T20:00:00+00:00",
-      "delay_seconds": 113,
+      "delay_seconds": 123,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-19T20:01:16Z"
+      "event_created_utc": "2026-12-19T20:01:16Z",
+      "finished_utc": "2026-12-19T20:02:11.465128+00:00",
+      "error": null,
+      "read_utc": "2026-12-19T20:02:03.832266+00:00"
     },
     "cnrt": {
       "source": "cnrt",
@@ -3392,9 +3395,10 @@
       "finished_utc": "2026-12-19T19:28:31.711293+00:00"
     },
     "reloj-50532996065": {
-      "status": "running",
+      "status": "success",
       "started_utc": "2026-12-19T20:01:53.449214+00:00",
-      "run_id": "50533165151"
+      "run_id": "50533165151",
+      "finished_utc": "2026-12-19T20:02:11.465128+00:00"
     }
   },
   "execution_history": [
@@ -6815,17 +6819,20 @@
     {
       "source": "drive",
       "started_utc": "2026-12-19T20:01:53.449214+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "50533165151",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-19T20:00:00+00:00",
-      "delay_seconds": 113,
+      "delay_seconds": 123,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-19T20:01:16Z"
+      "event_created_utc": "2026-12-19T20:01:16Z",
+      "finished_utc": "2026-12-19T20:02:11.465128+00:00",
+      "error": null,
+      "read_utc": "2026-12-19T20:02:03.832266+00:00"
     }
   ]
 }

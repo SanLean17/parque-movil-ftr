@@ -63,21 +63,18 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-19T20:01:53.449214+00:00",
-      "status": "success",
-      "run_id": "50533165151",
+      "started_utc": "2026-12-20T05:51:45.179073+00:00",
+      "status": "running",
+      "run_id": "50588039036",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
-      "expected_utc": "2026-12-19T20:00:00+00:00",
-      "delay_seconds": 123,
-      "kind": "recovered",
-      "action": "recovery",
-      "cron_utc": "",
-      "event_created_utc": "2026-12-19T20:01:16Z",
-      "finished_utc": "2026-12-19T20:02:11.465128+00:00",
-      "error": null,
-      "read_utc": "2026-12-19T20:02:03.832266+00:00"
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 1 * * *",
+      "event_created_utc": "2026-12-20T05:51:25Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -3456,23 +3453,6 @@
     }
   },
   "execution_history": [
-    {
-      "source": "drive",
-      "started_utc": "2026-12-09T15:59:56.359370+00:00",
-      "status": "error",
-      "run_id": "48343295489",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": null,
-      "delay_seconds": null,
-      "kind": "additional",
-      "action": "scheduled",
-      "cron_utc": "0 3 * * *",
-      "event_created_utc": "2026-12-09T15:59:35Z",
-      "finished_utc": "2026-12-09T16:00:04.161187+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. DOMINIO_INVALIDO: pestaña 26, celda C63; DOMINIO_INVALIDO: pestaña 26, celda C64. Revisá Incidencias; se conservaron los controles publicados."
-    },
     {
       "source": "cnrt",
       "started_utc": "2026-12-09T18:39:00.400826+00:00",
@@ -6883,6 +6863,21 @@
       "event_created_utc": "2026-12-20T05:45:51Z",
       "finished_utc": "2026-12-20T05:46:50.452003+00:00",
       "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-20T05:51:45.179073+00:00",
+      "status": "running",
+      "run_id": "50588039036",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 1 * * *",
+      "event_created_utc": "2026-12-20T05:51:25Z"
     }
   ]
 }

@@ -63,9 +63,9 @@
   "last_execution": {
     "drive": {
       "source": "drive",
-      "started_utc": "2026-12-23T06:51:25.949651+00:00",
-      "status": "success",
-      "run_id": "51269873056",
+      "started_utc": "2026-12-23T09:38:07.108574+00:00",
+      "status": "running",
+      "run_id": "51299838368",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
@@ -73,11 +73,8 @@
       "delay_seconds": null,
       "kind": "additional",
       "action": "scheduled",
-      "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-23T06:50:56Z",
-      "finished_utc": "2026-12-23T06:51:34.265132+00:00",
-      "error": null,
-      "read_utc": "2026-12-23T06:51:27.426883+00:00"
+      "cron_utc": "0 3 * * *",
+      "event_created_utc": "2026-12-23T09:37:47Z"
     },
     "cnrt": {
       "source": "cnrt",
@@ -3889,23 +3886,6 @@
   },
   "execution_history": [
     {
-      "source": "drive",
-      "started_utc": "2026-12-15T19:59:02.160565+00:00",
-      "status": "error",
-      "run_id": "49633761922",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": null,
-      "delay_seconds": null,
-      "kind": "additional",
-      "action": "scheduled",
-      "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-15T19:58:33Z",
-      "finished_utc": "2026-12-15T19:59:08.837651+00:00",
-      "error": "La lectura tiene errores de carga o tablas sin identificar. FECHA_INVALIDA: pestaña 30, celda A66; FECHA_INVALIDA: pestaña 30, celda A67; FECHA_INVALIDA: pestaña 30, celda A68. Revisá Incidencias; se conservaron los controles publicados."
-    },
-    {
       "source": "cnrt",
       "started_utc": "2026-12-15T20:38:45.784533+00:00",
       "status": "error",
@@ -7309,6 +7289,21 @@
       "event_created_utc": "2026-12-23T09:21:59Z",
       "finished_utc": "2026-12-23T09:23:05.783243+00:00",
       "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "drive",
+      "started_utc": "2026-12-23T09:38:07.108574+00:00",
+      "status": "running",
+      "run_id": "51299838368",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": null,
+      "delay_seconds": null,
+      "kind": "additional",
+      "action": "scheduled",
+      "cron_utc": "0 3 * * *",
+      "event_created_utc": "2026-12-23T09:37:47Z"
     }
   ]
 }

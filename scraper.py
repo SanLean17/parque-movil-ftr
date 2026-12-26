@@ -1,777 +1,103 @@
-# ============================================================
-# SCRAPER CNRT - PARQUE MÓVIL FTR
-# ============================================================
+"""Download CNRT's public vehicle CSV by company, without publishing anything."""
 
+import csv
+import os
 from pathlib import Path
 import re
 
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 from configuracion_lineas import EMPRESAS_CNRT
 
-
-# ============================================================
-# CONFIGURACIÓN
-# ============================================================
-
-URL_CNRT = (
-    "https://consultapme.cnrt.gob.ar/"
-    "vehiculos_habilitados"
-)
-
+URL_CNRT = "https://consultapme.cnrt.gob.ar/i/vehiculos_habilitados"
 CARPETA_SALIDA = Path("cnrt")
-
-
-# ============================================================
-# UTILIDADES
-# ============================================================
-
-def texto_limpio(valor):
-    if valor is None:
-        return ""
-
-    return re.sub(
-        r"\s+",
-        " ",
-        str(valor)
-    ).strip()
-
-
-# ============================================================
-# BUSCAR Y SELECCIONAR TIPO TRANSPORTE
-# ============================================================
-
-def seleccionar_pasajeros(page):
-
-    print(
-        "Seleccionando Tipo Transporte = Pasajeros..."
-    )
-
-    selects = page.locator("select")
-
-    cantidad_selects = selects.count()
-
-    print(
-        f"Selects encontrados en la página: "
-        f"{cantidad_selects}"
-    )
-
-    # --------------------------------------------------------
-    # PRIMER INTENTO:
-    # buscar un select que tenga una opción cuyo texto
-    # contenga "Pasajeros"
-    # --------------------------------------------------------
-
-    for i in range(cantidad_selects):
-
-        select = selects.nth(i)
-
-        try:
-
-            if not select.is_visible():
-                continue
-
-            opciones = select.locator("option")
-
-            cantidad_opciones = opciones.count()
-
-            for j in range(cantidad_opciones):
-
-                opcion = opciones.nth(j)
-
-                texto = texto_limpio(
-                    opcion.inner_text()
-                )
-
-                value = opcion.get_attribute(
-                    "value"
-                )
-
-                if "pasajero" in texto.lower():
-
-                    print(
-                        f"Encontrada opción "
-                        f"'{texto}' "
-                        f"(value={value})"
-                    )
-
-                    # ----------------------------------------
-                    # Seleccionar por value cuando exista
-                    # ----------------------------------------
-
-                    if value is not None:
-
-                        try:
-
-                            select.select_option(
-                                value=value
-                            )
-
-                            print(
-                                "Tipo de transporte "
-                                "seleccionado correctamente."
-                            )
-
-                            return True
-
-                        except Exception:
-                            pass
-
-                    # ----------------------------------------
-                    # Segundo intento: seleccionar por label
-                    # ----------------------------------------
-
-                    try:
-
-                        select.select_option(
-                            label=texto
-                        )
-
-                        print(
-                            "Tipo de transporte "
-                            "seleccionado correctamente."
-                        )
-
-                        return True
-
-                    except Exception:
-                        pass
-
-        except Exception:
-            continue
-
-    # --------------------------------------------------------
-    # SEGUNDO INTENTO:
-    # buscar específicamente el select relacionado con
-    # "Tipo Transporte"
-    # --------------------------------------------------------
-
-    posibles_selectores = [
-
-        'select[name*="tipo" i]',
-
-        'select[id*="tipo" i]',
-
-        'select[name*="transporte" i]',
-
-        'select[id*="transporte" i]',
-
-    ]
-
-    for selector in posibles_selectores:
-
-        campos = page.locator(selector)
-
-        for i in range(campos.count()):
-
-            select = campos.nth(i)
-
-            try:
-
-                if not select.is_visible():
-                    continue
-
-                opciones = select.locator("option")
-
-                for j in range(opciones.count()):
-
-                    opcion = opciones.nth(j)
-
-                    texto = texto_limpio(
-                        opcion.inner_text()
-                    )
-
-                    value = opcion.get_attribute(
-                        "value"
-                    )
-
-                    if "pasajero" not in texto.lower():
-                        continue
-
-                    print(
-                        f"Encontrada opción "
-                        f"'{texto}' "
-                        f"(value={value})"
-                    )
-
-                    if value:
-
-                        try:
-
-                            select.select_option(
-                                value=value
-                            )
-
-                            print(
-                                "Tipo de transporte "
-                                "seleccionado correctamente."
-                            )
-
-                            return True
-
-                        except Exception:
-                            pass
-
-                    try:
-
-                        select.select_option(
-                            label=texto
-                        )
-
-                        print(
-                            "Tipo de transporte "
-                            "seleccionado correctamente."
-                        )
-
-                        return True
-
-                    except Exception:
-                        pass
-
-            except Exception:
-                continue
-
-    return False
-
-
-# ============================================================
-# BUSCAR CAMPO EMPRESA
-# ============================================================
-
-def buscar_campo_empresa(page):
-
-    posibles = [
-
-        'input[name*="habilitacion" i]',
-
-        'input[id*="habilitacion" i]',
-
-        'input[name*="nro" i]',
-
-        'input[id*="nro" i]',
-
-        'input[placeholder*="habilitacion" i]',
-
-        'input[placeholder*="número" i]',
-
-        'input[placeholder*="numero" i]',
-
-        'input[type="text"]',
-
-        'input[type="number"]',
-
-    ]
-
-    for selector in posibles:
-
-        campos = page.locator(selector)
-
-        for i in range(campos.count()):
-
-            campo = campos.nth(i)
-
-            try:
-
-                if campo.is_visible():
-
-                    return campo
-
-            except Exception:
-
-                continue
-
-    return None
-
-
-# ============================================================
-# BUSCAR BOTÓN CONSULTA
-# ============================================================
-
-def buscar_boton_consulta(page):
-
-    candidatos = [
-
-        page.get_by_role(
-            "button",
-            name=re.compile(
-                r"Enviar consulta",
-                re.IGNORECASE
-            )
-        ),
-
-        page.get_by_text(
-            re.compile(
-                r"Enviar consulta",
-                re.IGNORECASE
-            )
-        ),
-
-        page.locator(
-            'button'
-        ),
-
-        page.locator(
-            'input[type="submit"]'
-        ),
-
-    ]
-
-    for candidato in candidatos:
-
-        try:
-
-            cantidad = candidato.count()
-
-            for i in range(cantidad):
-
-                elemento = candidato.nth(i)
-
-                if not elemento.is_visible():
-                    continue
-
-                try:
-
-                    texto = texto_limpio(
-                        elemento.inner_text()
-                    ).lower()
-
-                except Exception:
-
-                    texto = ""
-
-                # Para input submit puede estar en value
-                if not texto:
-
-                    try:
-
-                        texto = texto_limpio(
-                            elemento.get_attribute("value")
-                        ).lower()
-
-                    except Exception:
-
-                        texto = ""
-
-                if "enviar consulta" in texto:
-
-                    return elemento
-
-        except Exception:
-
-            continue
-
-    return None
-
-
-# ============================================================
-# BUSCAR BOTÓN EXPORTAR
-# ============================================================
-
-def buscar_boton_exportar(page):
-
-    candidatos = [
-
-        page.get_by_text(
-            re.compile(
-                r"Exportar.*csv",
-                re.IGNORECASE
-            )
-        ),
-
-        page.get_by_role(
-            "button",
-            name=re.compile(
-                r"Exportar.*csv",
-                re.IGNORECASE
-            )
-        ),
-
-        page.get_by_role(
-            "link",
-            name=re.compile(
-                r"Exportar.*csv",
-                re.IGNORECASE
-            )
-        ),
-
-        page.locator("a"),
-
-        page.locator("button"),
-
-        page.locator(
-            'input[type="button"]'
-        ),
-
-    ]
-
-    for candidato in candidatos:
-
-        try:
-
-            cantidad = candidato.count()
-
-            for i in range(cantidad):
-
-                elemento = candidato.nth(i)
-
-                if not elemento.is_visible():
-                    continue
-
-                try:
-
-                    texto = texto_limpio(
-                        elemento.inner_text()
-                    ).lower()
-
-                except Exception:
-
-                    texto = ""
-
-                if not texto:
-
-                    try:
-
-                        texto = texto_limpio(
-                            elemento.get_attribute("value")
-                        ).lower()
-
-                    except Exception:
-
-                        texto = ""
-
-                if (
-                    "exportar" in texto
-                    and "csv" in texto
-                ):
-
-                    return elemento
-
-        except Exception:
-
-            continue
-
-    return None
-
-
-# ============================================================
-# GUARDAR CAPTURA DE ERROR
-# ============================================================
-
-def guardar_captura_error(
-    page,
-    codigo_empresa,
-    nombre
-):
-
-    try:
-
-        page.screenshot(
-            path=(
-                f"cnrt_error_"
-                f"{codigo_empresa}_"
-                f"{nombre}.png"
-            ),
-            full_page=True
-        )
-
-    except Exception:
-
-        pass
-
-
-# ============================================================
-# DESCARGAR UNA EMPRESA
-# ============================================================
-
-def descargar_empresa(
-    page,
-    codigo_empresa
-):
-
-    print()
-    print("=" * 50)
-
-    print(
-        f"CONSULTANDO EMPRESA CNRT "
-        f"{codigo_empresa}"
-    )
-
-    print("=" * 50)
-
-    # --------------------------------------------------------
-    # ABRIR CNRT
-    # --------------------------------------------------------
-
-    response = page.goto(
-        URL_CNRT,
-        wait_until="domcontentloaded",
-        timeout=120000
-    )
-    # Detenerse antes de buscar controles en una página de error/proxy.
-    # El coordinador reconoce únicamente este marcador, nunca publica el HTML.
+TIMEOUT = 30_000
+RESULTADOS = re.compile(r"^Resultados\s+[\d.,\s]+\s+registros?$", re.IGNORECASE)
+
+
+def validar_exportacion(archivo, empresa, total):
+    """Reject truncated exports, malformed rows and results for another company."""
+    with archivo.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter=";", strict=True)
+        fields = ("dominio", "empresaNro", "linea", "anioModelo")
+        if not reader.fieldnames or not set(fields) <= set(reader.fieldnames):
+            raise ValueError("CSV CNRT sin columnas requeridas.")
+        if len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise ValueError("CSV CNRT con encabezados duplicados.")
+        dominios = set()
+        cantidad = 0
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError("CSV CNRT con una fila incompleta.")
+            dominio = row["dominio"].strip().upper()
+            if row["empresaNro"].strip() != str(empresa) or not dominio or dominio in dominios:
+                raise ValueError("CSV CNRT con empresa incorrecta o dominio vacío o duplicado.")
+            dominios.add(dominio)
+            cantidad += 1
+        if not cantidad or cantidad != total:
+            raise ValueError("CSV CNRT vacío o distinto del total de la consulta.")
+    return cantidad
+
+
+def descargar_empresa(page, codigo_empresa):
+    return _descargar_empresa(page, codigo_empresa, lambda estado: print(
+        f"FTR_CNRT_ETAPA {codigo_empresa} {estado}", flush=True))
+
+
+def _descargar_empresa(page, codigo_empresa, informar):
+    informar("navegacion")
+    response = page.goto(URL_CNRT, wait_until="domcontentloaded", timeout=35_000)
     if response is None:
-        raise RuntimeError('FTR_CNRT_NO_RESPONSE')
+        raise RuntimeError("FTR_CNRT_NO_RESPONSE")
     if response.status >= 400:
-        raise RuntimeError(f'FTR_CNRT_HTTP_{response.status}')
+        raise RuntimeError(f"FTR_CNRT_HTTP_{response.status}")
 
+    informar("formulario")
+    tipo = page.get_by_role("combobox", name="Tipo de transporte", exact=True)
+    tipo.wait_for(state="visible", timeout=TIMEOUT)
+    if "Pasajeros nacionales" not in tipo.inner_text(timeout=TIMEOUT):
+        tipo.click(timeout=TIMEOUT)
+        page.get_by_role("option", name="Pasajeros nacionales", exact=True).click(timeout=TIMEOUT)
+
+    page.get_by_role("textbox", name="N° de empresa", exact=True).fill(str(codigo_empresa), timeout=TIMEOUT)
+    page.get_by_role("button", name="Consultar", exact=True).click(timeout=TIMEOUT)
+    informar("resultados")
+    encabezado = page.get_by_role("heading", name=RESULTADOS)
+    encabezado.wait_for(state="visible", timeout=TIMEOUT)
+    escrito = encabezado.inner_text(timeout=TIMEOUT).strip()
+    total = int(re.sub(r"[^0-9]", "", escrito))
+
+    CARPETA_SALIDA.mkdir(parents=True, exist_ok=True)
+    destino = CARPETA_SALIDA / f"empresa_{codigo_empresa}.csv"
+    informar("exportacion")
+    incompleto = destino.with_suffix(".part")
     try:
+        with page.expect_download(timeout=TIMEOUT) as evento:
+            page.get_by_role("button", name="Exportar CSV", exact=True).click(timeout=TIMEOUT)
+        evento.value.save_as(str(incompleto))
+        informar("validacion_csv")
+        cantidad = validar_exportacion(incompleto, codigo_empresa, total)
+        incompleto.replace(destino)
+    finally:
+        incompleto.unlink(missing_ok=True)
+    print(f"CNRT empresa {codigo_empresa}: {cantidad} vehículos verificados.", flush=True)
 
-        page.wait_for_load_state(
-            "networkidle",
-            timeout=30000
-        )
-
-    except PlaywrightTimeoutError:
-
-        pass
-
-    page.wait_for_timeout(3000)
-
-    # --------------------------------------------------------
-    # PASAJEROS
-    # --------------------------------------------------------
-
-    if not seleccionar_pasajeros(page):
-
-        guardar_captura_error(
-            page,
-            codigo_empresa,
-            "pasajeros"
-        )
-
-        raise RuntimeError(
-            "No se pudo seleccionar "
-            "Tipo Transporte = Pasajeros."
-        )
-
-    # --------------------------------------------------------
-    # EMPRESA
-    # --------------------------------------------------------
-
-    print(
-        "Buscando campo "
-        "Nro Habilitación CNRT..."
-    )
-
-    campo_empresa = buscar_campo_empresa(
-        page
-    )
-
-    if campo_empresa is None:
-
-        guardar_captura_error(
-            page,
-            codigo_empresa,
-            "campo_empresa"
-        )
-
-        raise RuntimeError(
-            "No se encontró el campo "
-            "Nro Habilitación CNRT."
-        )
-
-    campo_empresa.fill(
-        str(codigo_empresa)
-    )
-
-    print(
-        f"Nro Habilitación CNRT: "
-        f"{codigo_empresa}"
-    )
-
-    # --------------------------------------------------------
-    # ENVIAR CONSULTA
-    # --------------------------------------------------------
-
-    boton_consulta = buscar_boton_consulta(
-        page
-    )
-
-    if boton_consulta is None:
-
-        guardar_captura_error(
-            page,
-            codigo_empresa,
-            "boton_consulta"
-        )
-
-        raise RuntimeError(
-            "No se encontró el botón "
-            "Enviar consulta."
-        )
-
-    print(
-        "Enviando consulta..."
-    )
-
-    boton_consulta.click()
-
-    # --------------------------------------------------------
-    # ESPERAR RESULTADOS
-    # --------------------------------------------------------
-
-    try:
-
-        page.wait_for_load_state(
-            "networkidle",
-            timeout=120000
-        )
-
-    except Exception:
-
-        # La página puede procesar la consulta
-        # mediante AJAX.
-        pass
-
-    page.wait_for_timeout(7000)
-
-    # --------------------------------------------------------
-    # EXPORTACIÓN
-    # --------------------------------------------------------
-
-    print(
-        "Buscando Exportar a .csv..."
-    )
-
-    boton_exportar = buscar_boton_exportar(
-        page
-    )
-
-    if boton_exportar is None:
-
-        guardar_captura_error(
-            page,
-            codigo_empresa,
-            "exportar"
-        )
-
-        raise RuntimeError(
-            "No se encontró "
-            "'Exportar a .csv' "
-            f"para empresa {codigo_empresa}."
-        )
-
-    # --------------------------------------------------------
-    # DESCARGAR
-    # --------------------------------------------------------
-
-    print(
-        "Descargando CSV..."
-    )
-
-    archivo_destino = (
-        CARPETA_SALIDA
-        / f"empresa_{codigo_empresa}.csv"
-    )
-
-    with page.expect_download(
-        timeout=120000
-    ) as descarga_info:
-
-        boton_exportar.click()
-
-    descarga = descarga_info.value
-
-    descarga.save_as(
-        str(archivo_destino)
-    )
-
-    # --------------------------------------------------------
-    # VALIDAR
-    # --------------------------------------------------------
-
-    if not archivo_destino.exists():
-
-        raise RuntimeError(
-            f"No se creó "
-            f"{archivo_destino}"
-        )
-
-    if archivo_destino.stat().st_size == 0:
-
-        raise RuntimeError(
-            f"El archivo "
-            f"{archivo_destino} "
-            "está vacío."
-        )
-
-    print(
-        f"OK -> {archivo_destino}"
-    )
-
-
-# ============================================================
-# PROGRAMA PRINCIPAL
-# ============================================================
 
 def main():
+    from playwright.sync_api import sync_playwright
 
-    CARPETA_SALIDA.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    print()
-    print("=" * 60)
-    print(
-        "DESCARGADOR CNRT - PARQUE MÓVIL FTR"
-    )
-    print("=" * 60)
-
-    print(
-        f"Empresas únicas a consultar: "
-        f"{len(EMPRESAS_CNRT)}"
-    )
-
-    print()
-    print("Empresas:")
-
-    for empresa in EMPRESAS_CNRT:
-
-        print(
-            f"  - {empresa}"
-        )
-
-    print()
-
-    with sync_playwright() as p:
-
-        browser = p.chromium.launch(
-            headless=True
-        )
-
-        context = browser.new_context(
-            accept_downloads=True,
-            locale="es-AR"
-        )
-
-        page = context.new_page()
-
+    with sync_playwright() as playwright:
+        options = {"headless": True}
+        # Local smoke tests can use an installed Chromium; CI uses Playwright's.
+        if executable := os.environ.get("FTR_CHROMIUM_EXECUTABLE"):
+            options["executable_path"] = executable
+        browser = playwright.chromium.launch(**options)
         try:
-
-            for codigo_empresa in EMPRESAS_CNRT:
-
-                descargar_empresa(
-                    page,
-                    codigo_empresa
-                )
-
+            page = browser.new_context(accept_downloads=True, locale="es-AR").new_page()
+            for empresa in EMPRESAS_CNRT:
+                descargar_empresa(page, empresa)
         finally:
-
             browser.close()
 
-    print()
-    print("=" * 60)
-    print(
-        "DESCARGA CNRT COMPLETADA"
-    )
-    print("=" * 60)
-
-
-# ============================================================
-# EJECUTAR
-# ============================================================
 
 if __name__ == "__main__":
-
     main()

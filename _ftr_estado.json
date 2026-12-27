@@ -29,12 +29,13 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "error",
+    "status": "success",
     "version": "2026-12-27T12:41:37.340598+00:00",
     "run_id": "52109984903",
-    "attempts": 1,
-    "revision": "e97a8271cc765f34a7d2fe156edf4fba14e29414",
-    "attempt_utc": "2026-12-27T12:41:38.529200+00:00",
-    "error": "La publicación no quedó verificada. Se reintentará publicar los datos guardados sin volver a leer las fuentes."
+    "attempts": 2,
+    "revision": "923bbd0c993fc4032342a190ecf119a0eb7b88f0",
+    "attempt_utc": "2026-12-27T12:57:39.837811+00:00",
+    "error": null,
+    "verified_utc": "2026-12-27T12:58:36.778205+00:00"
   }
 }

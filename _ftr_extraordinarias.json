@@ -64,7 +64,7 @@
     "drive": {
       "source": "drive",
       "started_utc": "2026-12-28T07:41:12.966504+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "52249794584",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -74,12 +74,15 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-28T07:40:21Z"
+      "event_created_utc": "2026-12-28T07:40:21Z",
+      "finished_utc": "2026-12-28T07:41:57.490305+00:00",
+      "error": null,
+      "read_utc": "2026-12-28T07:41:50.865253+00:00"
     },
     "cnrt": {
       "source": "cnrt",
       "started_utc": "2026-12-28T07:41:12.966504+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "52249794584",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -89,7 +92,9 @@
       "kind": "recovered",
       "action": "scheduled",
       "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-28T07:40:21Z"
+      "event_created_utc": "2026-12-28T07:40:21Z",
+      "finished_utc": "2026-12-28T07:41:50.794958+00:00",
+      "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
     }
   },
   "receipts": {
@@ -7970,7 +7975,7 @@
     {
       "source": "cnrt",
       "started_utc": "2026-12-28T07:41:12.966504+00:00",
-      "status": "running",
+      "status": "error",
       "run_id": "52249794584",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -7980,12 +7985,14 @@
       "kind": "recovered",
       "action": "scheduled",
       "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-28T07:40:21Z"
+      "event_created_utc": "2026-12-28T07:40:21Z",
+      "finished_utc": "2026-12-28T07:41:50.794958+00:00",
+      "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
     },
     {
       "source": "drive",
       "started_utc": "2026-12-28T07:41:12.966504+00:00",
-      "status": "running",
+      "status": "success",
       "run_id": "52249794584",
       "reasons": [
         "actualización solicitada o recurrente"
@@ -7995,7 +8002,10 @@
       "kind": "additional",
       "action": "scheduled",
       "cron_utc": "0 1 * * *",
-      "event_created_utc": "2026-12-28T07:40:21Z"
+      "event_created_utc": "2026-12-28T07:40:21Z",
+      "finished_utc": "2026-12-28T07:41:57.490305+00:00",
+      "error": null,
+      "read_utc": "2026-12-28T07:41:50.865253+00:00"
     }
   ]
 }

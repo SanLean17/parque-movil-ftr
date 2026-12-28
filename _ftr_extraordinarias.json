@@ -81,20 +81,18 @@
     },
     "cnrt": {
       "source": "cnrt",
-      "started_utc": "2026-12-28T14:51:39.472865+00:00",
-      "status": "error",
-      "run_id": "52319281317",
+      "started_utc": "2026-12-28T15:54:18.237546+00:00",
+      "status": "running",
+      "run_id": "52330510434",
       "reasons": [
         "actualización solicitada o recurrente"
       ],
       "expected_utc": "2026-12-24T01:00:00+00:00",
-      "delay_seconds": 395499,
+      "delay_seconds": 399258,
       "kind": "recovered",
       "action": "recovery",
       "cron_utc": "",
-      "event_created_utc": "2026-12-28T14:50:41Z",
-      "finished_utc": "2026-12-28T14:51:56.944600+00:00",
-      "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+      "event_created_utc": "2026-12-28T15:52:49Z"
     }
   },
   "receipts": {
@@ -4623,26 +4621,14 @@
       "started_utc": "2026-12-28T14:51:39.472865+00:00",
       "run_id": "52319281317",
       "finished_utc": "2026-12-28T14:51:56.944600+00:00"
+    },
+    "reloj-52330252813": {
+      "status": "running",
+      "started_utc": "2026-12-28T15:54:18.237546+00:00",
+      "run_id": "52330510434"
     }
   },
   "execution_history": [
-    {
-      "source": "cnrt",
-      "started_utc": "2026-12-20T23:00:10.745471+00:00",
-      "status": "error",
-      "run_id": "50691801307",
-      "reasons": [
-        "actualización solicitada o recurrente"
-      ],
-      "expected_utc": "2026-12-19T01:00:00+00:00",
-      "delay_seconds": 165610,
-      "kind": "recovered",
-      "action": "scheduled",
-      "cron_utc": "0 20 * * *",
-      "event_created_utc": "2026-12-20T22:59:29Z",
-      "finished_utc": "2026-12-20T23:00:28.594688+00:00",
-      "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
-    },
     {
       "source": "cnrt",
       "started_utc": "2026-12-21T00:42:50.177431+00:00",
@@ -8048,6 +8034,21 @@
       "event_created_utc": "2026-12-28T14:50:41Z",
       "finished_utc": "2026-12-28T14:51:56.944600+00:00",
       "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
+    },
+    {
+      "source": "cnrt",
+      "started_utc": "2026-12-28T15:54:18.237546+00:00",
+      "status": "running",
+      "run_id": "52330510434",
+      "reasons": [
+        "actualización solicitada o recurrente"
+      ],
+      "expected_utc": "2026-12-24T01:00:00+00:00",
+      "delay_seconds": 399258,
+      "kind": "recovered",
+      "action": "recovery",
+      "cron_utc": "",
+      "event_created_utc": "2026-12-28T15:52:49Z"
     }
   ]
 }

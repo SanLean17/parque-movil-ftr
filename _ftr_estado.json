@@ -1,22 +1,22 @@
 {
   "drive": {
-    "attempt_utc": "2027-01-02T07:27:13.252187+00:00",
-    "read_utc": "2027-01-02T07:27:13.319860+00:00",
-    "completed_utc": "2027-01-02T07:27:19.237394+00:00",
+    "attempt_utc": "2027-01-02T09:57:04.272250+00:00",
+    "read_utc": "2027-01-02T09:57:04.325892+00:00",
+    "completed_utc": "2027-01-02T09:57:09.304311+00:00",
     "period": 2026,
     "source_id": "1rxhnmA9-fekE8QHPddoalPRK66sHxdKu9jk1R4-lAJk",
     "records": 2246,
     "unique": 2150,
     "status": "success",
-    "run_id": "53266121243",
+    "run_id": "53281374465",
     "served_slot": "a826b7f608ea:2027-01-01T17:00:00-03:00",
     "error": null,
     "schedule_effective_from_utc": "2026-10-21T04:18:44.468372+00:00"
   },
   "version": 2,
   "config_digest": "3819cb72da178af3d2548a42649e47c41d285087615d682817b1f35583a97d55",
-  "updated_utc": "2027-01-02T09:11:59.509057+00:00",
-  "run_id": "53276664292",
+  "updated_utc": "2027-01-02T09:57:09.320373+00:00",
+  "run_id": "53281374465",
   "cnrt": {
     "attempt_utc": "2027-01-02T09:11:48.875630+00:00",
     "read_utc": "2026-11-29T01:01:32.590910+00:00",
@@ -29,13 +29,9 @@
     "error": "CNRT: falló la descarga: no se encontró el formulario de transporte esperado. Se conserva el parque anterior; no se publican descargas parciales."
   },
   "publication": {
-    "status": "success",
-    "version": "2027-01-02T09:11:59.509057+00:00",
-    "run_id": "53276664292",
-    "attempts": 1,
-    "revision": "bde64b45bd7da465e0c0ba2e91fd1753e7de4f0a",
-    "attempt_utc": "2027-01-02T09:12:00.853192+00:00",
-    "verified_utc": "2027-01-02T09:12:48.412144+00:00",
-    "error": null
+    "status": "pending",
+    "version": "2027-01-02T09:57:09.320373+00:00",
+    "run_id": "53281374465",
+    "attempts": 0
   }
 }
